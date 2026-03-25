@@ -52,6 +52,9 @@ def view_expenses():
         date_str = exp.get('date', 'No date')
         print(f"{i}. {exp['items']} - ₦{exp['amount']} ({date_str})")
 
+    total = sum(exp['amount'] for exp in expenses)
+    print(f"\n Total Spending: ${total}")
+
 
 def delete_expense():
     expenses = load_expenses()
